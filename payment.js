@@ -9,6 +9,11 @@
   const fragment = new URLSearchParams(location.hash.slice(1));
   const mode = fragment.get("mode");
   let token = fragment.get("token");
+  const androidReturn = mode === "live" && fragment.get("return") === "android" &&
+    /Android/i.test(navigator.userAgent);
+  // Explicit package; no token, amount, result, order ID or payment ID crosses
+  // the return link. The app must independently refresh its own order.
+  const returnIntent = "intent://return#Intent;scheme=lbdc-checkout;package=in.lbdigitalcreations.lbdc_customer;end";
   // Remove the capability before loading any external checkout script.
   history.replaceState(null, "", location.pathname);
   const privatePage = document.getElementById("private-checkout");
@@ -16,7 +21,16 @@
   const title = document.getElementById("title");
   const pay = document.getElementById("pay");
   const amount = document.getElementById("amount");
-  let busy = false, scriptLoaded = false, reviewed = null;
+  const returnApp = document.getElementById("return-app");
+  let busy = false, scriptLoaded = false, reviewed = null, terminal = false, verifying = false;
+  const returnToApp = () => {
+    if (!androidReturn) return;
+    returnApp.href = returnIntent;
+    returnApp.hidden = false;
+    // Some Android browsers require a fresh user gesture. Keep an explicit
+    // Return to app link visible when an automatic attempt is blocked.
+    setTimeout(() => { if (!document.hidden) { try { location.assign(returnIntent); } catch (_) {} } }, 850);
+  };
   const text = (message) => { status.textContent = message; };
   const api = async (path, payload = {}) => {
     const result = await fetch(ORIGINS[mode] + "/website-checkout/" + path, {
@@ -27,11 +41,16 @@
     if (!result.ok) throw new Error("Checkout is unavailable or has changed. Return to the app and review your order. Do not pay again if already debited.");
     return result.json();
   };
-  const verified = () => {
-    title.textContent = mode === "test" ? "Test payment verified" : "Payment verified";
-    text("Return to the LBDC app and refresh the order. Your receipt is available when the server confirms eligibility.");
+  const finish = (heading, message) => {
+    if (terminal) return;
+    terminal = true; busy = false; verifying = false;
+    title.textContent = heading;
+    text(message);
     pay.hidden = true; pay.disabled = true; token = null;
+    returnToApp();
   };
+  const verified = () => finish(mode === "test" ? "Test payment verified" : "Payment verified",
+    "Return to the LBDC app. Your receipt is available when the server confirms eligibility.");
   function format(paise) {
     if (!Number.isSafeInteger(paise) || paise < 100) throw new Error("Invalid payment amount.");
     return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(paise/100);
@@ -63,7 +82,8 @@
         key:c.key_id,order_id:c.order_id,amount:c.amount_paise,currency:"INR",name:"LB Digital Creations",
         description:c.description,theme:{color:"#b99a65"},retry:{enabled:false},
         handler:async response=>{
-          pay.disabled=true;text("Verifying payment with our server…");
+          if (terminal || verifying) return;
+          verifying=true;pay.disabled=true;text("Verifying payment with our server…");
           try {
             if(response.razorpay_order_id!==c.order_id) throw new Error("Checkout mismatch.");
             const verification=await api("verify",{
@@ -71,15 +91,14 @@
               razorpay_signature:response.razorpay_signature
             });
             if(verification.verified===true) verified();
-            else text("Payment is awaiting verification. Return to your app and refresh. Do not pay twice.");
-          } catch (_) {text("Could not confirm payment. If debited, do not retry. Return to the app and check your order.");}
-          finally{busy=false;pay.hidden=true;}
+            else finish("Payment verification pending", "Returning to the app to refresh your order. Do not pay twice.");
+          } catch (_) {finish("Payment verification pending", "If debited, do not retry. Return to the app and check your order.");}
         },
-        modal:{ondismiss:()=>{busy=false;pay.disabled=true;text("Checkout closed. Refresh the order in the app before retrying.");}}
+        modal:{ondismiss:()=>{if(!verifying)finish("Checkout closed", "Return to your order and refresh before attempting another payment.");}}
       });
-      checkout.on("payment.failed",()=>{busy=false;pay.disabled=true;text("Payment was not confirmed. Return to the app and check status before retrying.");});
+      checkout.on("payment.failed",()=>{if(!verifying)finish("Payment not confirmed", "Return to your order and check status before retrying. If debited, do not pay again.");});
       checkout.open();
-    } catch (e) {busy=false; pay.disabled=true; text(e.message);}
+    } catch (e) {finish("Checkout unavailable", e.message);}
   });
 
   async function init() {
