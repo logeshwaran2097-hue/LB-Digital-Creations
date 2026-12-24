@@ -11,6 +11,7 @@
   let token = fragment.get("token");
   // Remove the capability before loading any external checkout script.
   history.replaceState(null, "", location.pathname);
+  const privatePage = document.getElementById("private-checkout");
   const status = document.getElementById("status");
   const title = document.getElementById("title");
   const pay = document.getElementById("pay");
@@ -83,19 +84,19 @@
 
   async function init() {
     if (!Object.hasOwn(ORIGINS,mode) || !token || !/^[A-Za-z0-9_=-]{40,3000}$/.test(token)) {
-      text("No valid payment handoff. Start from your order in the LBDC customer app."); return;
+      location.replace("/"); return;
     }
     document.getElementById("mode").textContent=mode==="test"?"TEST MODE — NO REAL MONEY":"LIVE PAYMENT";
     try {
       reviewed=await api("details");
       if(reviewed.mode!==mode || reviewed.currency!=="INR") throw new Error("Checkout mode mismatch.");
-      amount.textContent=format(reviewed.amount_paise);amount.hidden=false;
+      amount.textContent=format(reviewed.amount_paise);amount.hidden=false;privatePage.hidden=false;
       document.getElementById("description").textContent="You are paying the amount approved for your order.";
       if (reviewed.verified===true) {verified();return;}
       text(mode==="test"?"This is a sandbox checkout. No real money is collected.":"Review the amount before continuing.");
       pay.textContent=mode==="test"?"Continue to test checkout":"Pay on Razorpay";
       pay.hidden=false;pay.disabled=false;
-    } catch (e) {text(e.message);}
+    } catch (e) {location.replace("/");}
   }
   init();
 })();
