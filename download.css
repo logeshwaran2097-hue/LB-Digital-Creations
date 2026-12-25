@@ -1,0 +1,48 @@
+/* App release page: scoped editorial black, gold and ivory brand system. */
+:root{color-scheme:dark;--bg:#080710;--paper:#11101b;--gold:#d4af37;--light:#f7e199;--muted:#c0bcad;--line:rgba(212,175,55,.25);--font:Arial,Helvetica,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 12%,#211935 0%,transparent 43%),radial-gradient(ellipse at 4% 30%,#231a14 0%,transparent 43%),var(--bg);color:#faf8f2;font:16px/1.6 var(--font)}
+a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--light);outline-offset:4px}[hidden]{display:none!important}
+.download-nav{max-width:1260px;margin:0 auto;padding:20px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}
+.download-brand{display:flex;align-items:center;gap:12px}.download-brand img{border:1px solid var(--gold);border-radius:50%;object-fit:cover}.download-brand strong{display:block;font:22px/1.2 var(--serif);color:var(--light)}.download-brand small{display:block;font:10px/1.6 var(--font);letter-spacing:2px;color:var(--muted)}
+.download-nav nav{display:flex;gap:24px;align-items:center}.download-nav nav a{font-size:14px;color:var(--muted);transition:color .2s}.download-nav nav a:hover{color:var(--light)}
+main{max-width:1260px;margin:auto;padding:0 clamp(20px,4vw,56px)}
+.download-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(28px,6vw,88px);padding:clamp(44px,7vw,96px) 0 80px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--light);letter-spacing:2.2px;font-size:11px;font-weight:700}.status-dot{color:var(--gold);width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 14px #d4af37}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(45px,5.8vw,83px)/1.04 var(--serif);margin:22px 0 18px;letter-spacing:-2.8px}h1 em,.phone-inner h3 em{color:var(--light);font-style:normal}.intro-copy{font-size:18px;color:var(--muted);max-width:540px;line-height:1.6;margin-bottom:24px}
+.release-card{padding:clamp(18px,3vw,28px);background:linear-gradient(145deg,rgba(32,27,38,.93),rgba(14,13,23,.96));border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 55px #0006}
+.release-heading{display:flex;align-items:center;gap:16px}.app-icon{object-fit:cover;border:1px solid var(--gold);border-radius:15px}.release-heading h2{font:normal 25px/1.2 var(--serif);color:var(--light)}.release-heading p{color:var(--muted);font-size:14px;margin-top:3px}
+.release-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.release-facts dt{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.release-facts dd{margin:3px 0 0;color:#fff;font:normal 22px/1.2 var(--serif)}
+.release-actions{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}.download-primary,.download-secondary{min-height:52px;border-radius:9px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:14px;transition:transform .25s,background .25s}
+.download-primary{border:1px solid var(--gold);background:linear-gradient(130deg,#f7e199,#d4af37);color:#1b160c;cursor:pointer}.download-primary:disabled{background:#4b3f28;color:#e5d6af;border:1px solid #8b743f;cursor:not-allowed}.download-secondary{border:1px solid var(--line);color:var(--light);background:#d4af3709}.download-secondary:hover,.download-primary:not(:disabled):hover{transform:translateY(-2px);background:#f7e199;color:#18130d}.release-note{font-size:13px;color:#e3d2aa;margin-top:14px}.device-note{font-size:13px;color:var(--muted);margin-top:10px}
+.download-visual{position:relative;min-width:0;min-height:660px;display:flex;align-items:center;justify-content:center;isolation:isolate;padding:24px 16px 95px;perspective:1100px}.visual-orbit{position:absolute;border:1px solid var(--line);border-radius:50%;z-index:-1;pointer-events:none}.orbit-one{width:100%;aspect-ratio:1;transform:rotate(-20deg);box-shadow:0 0 60px #d4af3712}.orbit-two{width:83%;aspect-ratio:1;transform:rotate(18deg);border-style:dashed}
+.phone-frame{width:min(300px,100%);padding:9px;border-radius:36px;background:linear-gradient(145deg,#b7984d,#191822 27%,#09080d 75%,#8d733e);box-shadow:0 38px 70px #000b,0 0 45px #d4af371f;transform:rotate(-4deg) rotateY(-8deg);position:relative;animation:phone-enter .8s ease-out both}
+@keyframes phone-enter{from{opacity:0;transform:translateY(12px) rotate(-2deg)}to{opacity:1;transform:rotate(-4deg) rotateY(-8deg)}}.phone-inner{border-radius:28px 28px 26px 26px;overflow:hidden;background:#12121a;border:1px solid #6b5634;padding:34px 15px 17px}.phone-notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:90px;height:16px;border-radius:24px;background:#050409;z-index:2}
+.phone-brand{display:flex;gap:9px;align-items:center;font:normal 14px/1.3 var(--serif);color:var(--light);margin-bottom:16px}.phone-brand img{border-radius:8px;object-fit:cover}.phone-brand small{display:block;font:8px/1.4 var(--font);letter-spacing:.9px;color:var(--muted);margin-top:2px}.phone-image{height:102px;background:linear-gradient(0deg,#12121a55,#12121a00),url('luxury-portal-mockup.jpg') center/cover;border-radius:12px;border:1px solid var(--line)}
+.phone-inner h3{font:normal 27px/1.14 var(--serif);margin:13px 0 16px}.phone-card{margin-top:10px;padding:10px 9px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;background:#1c1a22}.phone-card span{font-size:11px;color:var(--light);font-weight:bold}.phone-card strong{display:block;font-size:12px}.phone-card small{display:block;color:var(--muted);font-size:10px}.phone-card b{margin-left:auto;color:var(--light);font-size:23px;font-weight:400}.phone-caption{color:var(--muted);text-align:center;font-size:10px;margin-top:12px}
+.visual-label{position:absolute;bottom:26px;left:7%;right:7%;text-align:center;border-top:1px solid var(--line);padding-top:18px}.visual-label span{display:block;font-size:10px;letter-spacing:2px;color:var(--light)}.visual-label strong{display:block;font:normal 23px/1.3 var(--serif);margin-top:6px}
+.workflow{padding:54px 0 64px;border-top:1px solid var(--line)}.section-heading{margin-bottom:24px}.section-heading h2,.download-faq h2{font:normal clamp(33px,4vw,48px)/1.2 var(--serif);margin-top:9px}.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.workflow-grid article{border:1px solid var(--line);border-radius:14px;padding:24px;background:#15121c}.step{font:normal 38px/1.2 var(--serif);color:var(--gold);display:block;margin-bottom:15px}.workflow-grid h3{font:normal 23px/1.3 var(--serif);color:var(--light);margin-bottom:10px}.workflow-grid p,.download-faq p{font-size:15px;color:var(--muted);line-height:1.65}
+.download-faq{padding:30px;display:flex;justify-content:space-between;align-items:center;gap:24px;background:linear-gradient(140deg,#241d24,#14111a);border:1px solid var(--line);border-radius:16px;margin-bottom:64px}.download-faq p{max-width:550px;margin-top:12px}.download-faq a{flex-shrink:0}
+.download-footer{padding:24px clamp(20px,4vw,56px);border-top:1px solid var(--line);max-width:1260px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--muted)}.download-footer a{color:var(--light)}
+@media (max-width:850px){.download-hero{grid-template-columns:1fr;gap:24px;padding-bottom:40px}.download-visual{min-height:600px}.visual-orbit{max-width:500px}.workflow-grid{grid-template-columns:1fr}.download-faq{align-items:stretch;flex-direction:column}.download-footer{flex-wrap:wrap}.download-footer p{width:100%;order:3}.download-nav nav{gap:16px}}
+@media(max-width:480px){.download-nav{padding:15px 20px;gap:10px}.download-brand strong{font-size:17px}.download-brand small{font-size:8px;letter-spacing:1px}.download-brand img{width:38px;height:38px}.download-nav nav{display:none}.download-hero{padding-top:36px}.intro-copy{font-size:16px}h1{font-size:46px;letter-spacing:-1.6px}.release-actions{grid-template-columns:1fr}.release-facts dd{font-size:20px}.download-visual{min-height:580px;padding-bottom:90px}.phone-frame{width:min(278px,100%);transform:none}.visual-label{bottom:22px}.workflow{padding:36px 0}.workflow-grid article{padding:22px}.download-faq{padding:22px;margin-bottom:36px}.download-footer{padding-bottom:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phone-frame{animation:none;transform:none}*{transition:none!important}}
+
+/* Keep tilted illustration and decorative orbit inside the narrow layout. */
+.download-visual{overflow:hidden}
+@media(max-width:850px){
+  .download-visual{min-height:0;flex-direction:column;gap:24px;padding:22px 16px 30px}
+  .visual-label{position:static;width:100%;margin-top:8px}
+  .phone-frame{animation:none;transform:none}
+}
+@media(max-width:480px){
+  .download-visual{padding:14px 0 26px}
+  .orbit-one,.orbit-two{display:none}
+}
+@media(max-width:350px){
+  .release-heading h2{font-size:21px}
+  .release-heading{gap:10px}
+  .app-icon{width:52px;height:52px}
+  h1{font-size:40px}
+}
+
+.release-note{overflow-wrap:anywhere}

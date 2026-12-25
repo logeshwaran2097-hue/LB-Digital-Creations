@@ -1,0 +1,22 @@
+/* App-first launch review: preserve the original luxury visual system. */
+.btn-outline.btn-glass-app { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; border:1px solid rgba(212,175,55,.48); background:rgba(212,175,55,.07); color:var(--gold-light)!important; transition:background .25s,transform .25s; }
+.btn-outline.btn-glass-app:hover { background:rgba(212,175,55,.17); transform:translateY(-2px); }
+.footer-pill-btn.app-download i {color:var(--gold-light);}
+.editorial-btns,.details-hero-actions,.footer-contact-pills { gap:16px!important; }
+a:focus-visible,button:focus-visible {outline:2px solid var(--gold-light);outline-offset:4px;}
+
+/* Existing hero grid had min-content overflow on narrow phones. Keep content
+   and the app CTA inside the actual screen rather than relying on clipping. */
+@media(max-width:1024px){
+  .hero-inner-grid{grid-template-columns:minmax(0,1fr);min-width:0}
+  .hero-inner-grid > *{min-width:0;max-width:100%}
+}
+@media(max-width:600px){
+  .luxury-hero-container{padding-left:20px;padding-right:20px}
+  .hero-curated-badge{max-width:100%;white-space:normal;font-size:.7rem;letter-spacing:1.2px;padding:8px 12px}
+  .hero-stats-row{gap:10px;justify-content:space-between}
+  .hero-stat-box{flex:1;min-width:0;text-align:center}
+  .hero-stat-box span{font-size:.68rem;letter-spacing:.5px;overflow-wrap:anywhere}
+  .hero-stat-sep{flex:0 0 1px}
+  .hero-btns a{max-width:100%;width:100%}
+}

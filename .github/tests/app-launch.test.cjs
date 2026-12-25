@@ -1,0 +1,38 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname,'../..');
+const {LBDC_RELEASE,approvedReleaseUrl,updateReleasePage} = require('../../download-release.js');
+test('launch page fails closed before approved verified public APK', () => {
+  assert.equal(approvedReleaseUrl(LBDC_RELEASE),null);
+  const doc = {getElementById:()=>{throw new Error('disabled release must not enable any button');}};
+  assert.equal(updateReleasePage(doc,LBDC_RELEASE),false);
+  const ok={...LBDC_RELEASE,publicApproved:true,publicUrl:'https://github.com/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18/LB-Digital-Creations-Build50.apk',sha256:'a'.repeat(64),sizeBytes:59000000};
+  assert.equal(approvedReleaseUrl(ok),ok.publicUrl);
+  for (const bad of [{...ok,publicApproved:false},{...ok,sha256:'invalid'},{...ok,publicUrl:'https://other.example/downloads/LB-Digital-Creations-Build50.apk'},{...ok,publicUrl:ok.publicUrl+'?secret=x'},{...ok,build:49}]) assert.equal(approvedReleaseUrl(bad),null);
+  const el={};const fake={getElementById:id=>el[id]||=( {hidden:true} )};
+  assert.equal(updateReleasePage(fake,ok),true);
+  assert.equal(el['download-apk'].href,ok.publicUrl);
+});
+test('public booking CTA routes target the official Android landing page, not payment or direct WhatsApp', () => {
+ const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const details=fs.readFileSync(path.join(root,'service-details.html'),'utf8');
+ for(const html of [home,details]) {
+  assert.doesNotMatch(html,/wa\.me\/916381366088/);
+  assert.doesNotMatch(html,/href=["']payment(?:-review)?\.html/);
+  assert.match(html,/href="download.html"/);
+  assert.match(html,/WhatsApp RSVP/);
+ }
+ assert.match(home,/whatsapp\.com\/channel\/0029Vb7jTKl9sBIAWhoh383E/);
+ assert.equal((details.match(/class="tier-select-btn(?: active)? book-tier-btn"/g)||[]).length,3);
+ assert.match(details,/const appUrl = 'download.html'/);
+ assert.match(details,/btn\.href = appUrl/);
+ const landing=fs.readFileSync(path.join(root,'download.html'),'utf8');
+ assert.match(landing,/id="release-pending"[^>]*disabled/);
+ assert.match(landing,/id="download-apk"[^>]*hidden/);
+ assert.match(landing,/Public download is not yet available/);
+ assert.match(landing,/0\.2\.18/);
+ assert.match(landing,/id="release-size">Pending/);
+ assert.match(landing,/mailto:lbdigitalcreations7326@gmail.com/);
+});
