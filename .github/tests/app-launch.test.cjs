@@ -39,3 +39,16 @@ test('public booking CTA routes target the official Android landing page, not pa
  assert.equal(LBDC_RELEASE.sha256,"08222c2ca15f20cd4f496a390a4682c84913e40ad33db243d21f4207f0daba28");
  assert.match(landing,/mailto:lbdigitalcreations7326@gmail.com/);
 });
+
+
+test('official announcement is top-of-home release status, never a public launch control', () => {
+ const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const css=fs.readFileSync(path.join(root,'app-cta.css'),'utf8');
+ const ribbon=home.match(/<aside class="official-launch-ribbon"[^>]*>([\s\S]*?)<\/aside>/);
+ assert.ok(ribbon); assert.match(ribbon[1],/Website &amp; Android app launched/);
+ assert.match(ribbon[1],/Now live/); assert.doesNotMatch(ribbon[1],/<(?:button|a)\b|on(?:click|submit)=/i);
+ assert.ok(home.indexOf('official-launch-ribbon')<home.indexOf('hero-luxury-title'));
+ assert.match(css,/\.official-launch-ribbon\s*\{/);
+ assert.match(css,/@media\(max-width:480px\)[\s\S]*?\.official-launch-ribbon/);
+ assert.equal(LBDC_RELEASE.sha256,'08222c2ca15f20cd4f496a390a4682c84913e40ad33db243d21f4207f0daba28');
+});

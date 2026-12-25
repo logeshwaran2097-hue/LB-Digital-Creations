@@ -20,3 +20,28 @@ a:focus-visible,button:focus-visible {outline:2px solid var(--gold-light);outlin
   .hero-stat-sep{flex:0 0 1px}
   .hero-btns a{max-width:100%;width:100%}
 }
+
+
+/* Official launch announcement. This is a status ribbon, not a launch control. */
+.official-launch-ribbon {
+  display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center;
+  gap:14px; max-width:100%; margin:0 0 24px; padding:14px 16px;
+  color:#f7e199; border:1px solid rgba(212,175,55,.38); border-radius:16px;
+  background:linear-gradient(120deg,rgba(36,28,22,.95),rgba(14,14,30,.92));
+  box-shadow:0 14px 35px rgba(0,0,0,.20),inset 0 1px 0 rgba(250,232,178,.10);
+}
+.launch-ribbon-seal { display:grid; place-items:center; width:42px; height:42px; border:1px solid rgba(212,175,55,.45); border-radius:13px; background:rgba(212,175,55,.10); }
+.launch-ribbon-seal svg {width:26px;height:26px}
+.launch-ribbon-copy {display:grid; gap:4px; min-width:0; text-align:left}
+.launch-ribbon-kicker {color:#f7e199; font-family:'Space Grotesk',sans-serif; font-size:.67rem; line-height:1.2; letter-spacing:1.8px; text-transform:uppercase; font-weight:700}
+.launch-ribbon-copy strong {color:#fff6df; font-size:.98rem; line-height:1.35; font-weight:700; overflow-wrap:anywhere}
+.launch-ribbon-note {color:#d8cbb9; font-size:.78rem; line-height:1.45}
+.launch-ribbon-status {display:inline-flex; align-items:center; gap:7px; flex-shrink:0; color:#c7f5da; background:#153329; border:1px solid #365b49; border-radius:999px; padding:7px 9px; font-size:.68rem; font-weight:700; white-space:nowrap}
+.launch-ribbon-status > span {display:block; width:7px; height:7px; border-radius:50%; background:#91e6b2; box-shadow:0 0 8px #91e6b24d}
+@media(max-width:480px) {
+  .official-launch-ribbon {grid-template-columns:36px minmax(0,1fr); gap:10px 12px; padding:12px; margin-bottom:20px; border-radius:13px}
+  .launch-ribbon-seal {width:36px;height:36px;align-self:start}
+  .launch-ribbon-seal svg {width:23px;height:23px}
+  .launch-ribbon-status {grid-column:2; justify-self:start}
+  .launch-ribbon-copy strong {font-size:.93rem}
+}
