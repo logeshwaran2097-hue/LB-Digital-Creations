@@ -47,19 +47,12 @@
     ]
   }
   </script>
+  <!-- Original local fonts: variable Latin/Latin-ext files, font-display swap. -->
+  <link rel="preload" href="assets/performance/fonts/plus-jakarta-sans-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-
-  <!-- Google Fonts: Cinzel Decorative, Playfair Display, Cormorant Garamond, Plus Jakarta Sans & Space Grotesk -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=2026.25">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="app-cta.css">
+  <link rel="preload" as="image" href="assets/performance/hero-960.webp" imagesrcset="assets/performance/hero-640.webp 640w, assets/performance/hero-960.webp 960w, assets/performance/hero-1376.webp 1376w" imagesizes="(max-width: 600px) calc(100vw - 40px), 440px" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=2026.26">
+  <link rel="stylesheet" href="app-cta.css?v=2026.26">
   <style>
     .referral-info{position:relative;z-index:1;padding:clamp(64px,9vw,120px) clamp(18px,5vw,72px);scroll-margin-top:100px;background:radial-gradient(ellipse at 86% 5%,rgba(212,175,55,.10),transparent 46%),#090918;border-block:1px solid rgba(212,175,55,.18)}
     .referral-inner{max-width:1240px;margin:auto;min-width:0}
@@ -107,20 +100,14 @@
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
 
-  <!-- LOADING SCREEN -->
-  <div class="loader">
-    <img src="logo.jpg" alt="LB Digital Creations" class="loader-logo">
-    <div class="loader-bar"></div>
-  </div>
-
   <!-- PARTICLES -->
-  <canvas id="particles-canvas"></canvas>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <a href="#" class="nav-logo" aria-label="LB Digital Creations">
       <div class="logo-wrapper">
-        <img src="logo.jpg" alt="LB Digital Creations">
+        <img src="assets/performance/logo-160.webp" alt="LB Digital Creations" width="64" height="64" decoding="async">
         <span class="logo-ring"></span>
       </div>
       <div class="logo-text-group">
@@ -195,8 +182,8 @@
 
         <a href="download.html#app-preview" class="real-app-peek" aria-label="See genuine Android app screen previews">
           <div class="peek-screens" aria-hidden="true">
-            <img src="build50-home-preview.png" alt="" width="1000" height="2200">
-            <img src="build50-feedback-preview.png" alt="" width="1000" height="2200">
+            <img src="assets/performance/app-home-96.webp" data-original="build50-home-preview.png" alt="" width="96" height="211" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="assets/performance/app-feedback-96.webp" data-original="build50-feedback-preview.png" alt="" width="96" height="211" loading="lazy" decoding="async" fetchpriority="low">
           </div>
           <div class="peek-copy"><strong>See the real app</strong><span>Home &amp; private feedback screen previews</span></div>
           <span class="peek-arrow" aria-hidden="true">&#8599;</span>
@@ -225,7 +212,7 @@
       <div class="hero-mockup-col reveal">
         <div class="hero-device-wrapper">
           <div class="device-ambient-halo"></div>
-          <img src="luxury-portal-mockup.jpg" alt="Luxury Celebration Website Portal Preview on Gold iPhone" class="hero-mockup-img" width="560" height="700">
+          <img src="assets/performance/hero-960.webp" srcset="assets/performance/hero-640.webp 640w, assets/performance/hero-960.webp 960w, assets/performance/hero-1376.webp 1376w" sizes="(max-width: 600px) calc(100vw - 40px), 440px" alt="Luxury Celebration Website Portal Preview on Gold iPhone" class="hero-mockup-img" width="1376" height="768" decoding="async" fetchpriority="high">
           <div class="hero-floating-badge badge-top">
             <i class="fas fa-gem" style="color:var(--gold);"></i>
             <div>
@@ -456,7 +443,7 @@
       <!-- SHOWCASE VISUAL ROW -->
       <div class="showcase-visual-card">
         <div class="showcase-img-container">
-          <img src="luxury-celebration-suite.jpg" alt="Living Celebration Websites Showcase for Birthdays, Anniversaries and Baby Showers" class="showcase-hero-img" width="1200" height="675">
+          <img src="assets/performance/showcase-960.webp" srcset="assets/performance/showcase-640.webp 640w, assets/performance/showcase-960.webp 960w, assets/performance/showcase-1376.webp 1376w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1024px) 90vw, 1000px" alt="Living Celebration Websites Showcase for Birthdays, Anniversaries and Baby Showers" class="showcase-hero-img" width="1376" height="768" loading="lazy" decoding="async" fetchpriority="low">
           <div class="showcase-img-overlay"></div>
         </div>
         <div class="showcase-meta-bar">
@@ -860,7 +847,7 @@
         <!-- BRAND COLUMN -->
         <div class="footer-brand-col">
           <div class="footer-logo-row">
-            <img src="logo.jpg" alt="LB Digital Creations" class="footer-logo-img" width="48" height="48" style="width: 48px; height: 48px; max-width: 48px; max-height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); box-shadow: var(--gold-glow-subtle); flex-shrink: 0;">
+            <img src="assets/performance/logo-160.webp" alt="LB Digital Creations" loading="lazy" decoding="async" class="footer-logo-img" width="48" height="48" style="width: 48px; height: 48px; max-width: 48px; max-height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); box-shadow: var(--gold-glow-subtle); flex-shrink: 0;">
             <div class="footer-brand-text">
               <span class="footer-title">LB Digital Creations</span>
             </div>
@@ -956,7 +943,7 @@
     <span id="toast-text">Notification</span>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2026.26" defer></script>
 </body>
 
 </html>

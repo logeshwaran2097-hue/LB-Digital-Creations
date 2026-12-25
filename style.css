@@ -134,74 +134,6 @@ button {
   opacity: 0.6;
 }
 
-/* ===== LOADING SCREEN ===== */
-.loader {
-  position: fixed;
-  inset: 0;
-  background: var(--bg-primary);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 10000;
-  transition: opacity 0.8s, visibility 0.8s;
-}
-
-.loader.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.loader-logo {
-  width: 150px;
-  border-radius: 16px;
-  animation: pulse-glow 1.5s ease-in-out infinite;
-}
-
-.loader-bar {
-  width: 200px;
-  height: 3px;
-  background: rgba(201, 168, 76, 0.15);
-  border-radius: 3px;
-  margin-top: 30px;
-  overflow: hidden;
-}
-
-.loader-bar::after {
-  content: '';
-  display: block;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
-  border-radius: 3px;
-  animation: load-bar 1.2s ease-in-out infinite;
-}
-
-@keyframes load-bar {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(350%);
-  }
-}
-
-@keyframes pulse-glow {
-
-  0%,
-  100% {
-    filter: drop-shadow(0 0 10px rgba(201, 168, 76, 0.3));
-    transform: scale(1);
-  }
-
-  50% {
-    filter: drop-shadow(0 0 25px rgba(201, 168, 76, 0.6));
-    transform: scale(1.05);
-  }
-}
-
 /* ===== NAVBAR ===== */
 .navbar {
   position: fixed;
@@ -3314,11 +3246,9 @@ section {
 }
 
 /* ===== SCROLL REVEAL ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s, transform 0.8s;
-}
+.reveal { opacity:1;transform:none;transition:opacity .52s ease,transform .52s ease; }
+.reveal.reveal-pending {opacity:0;transform:translateY(24px);}
+.reveal.reveal-pending:focus-within {opacity:1;transform:none;}
 
 .reveal.active {
   opacity: 1;
@@ -5546,4 +5476,164 @@ section {
     width: 100%;
     justify-content: space-between;
   }
-}
+}
+
+/* Responsive performance: initial content stays readable, and decorative motion pauses offscreen. */
+.hero .hero-text-col,.hero .hero-mockup-col {opacity:1;transform:none}
+.hero.motion-paused .hero-device-wrapper,.hero.motion-paused .hero-floating-badge {animation-play-state:paused}
+@media(max-width:768px){.navbar,.navbar.scrolled{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.device-ambient-halo{filter:blur(24px)}.hero-floating-badge{backdrop-filter:none;background:rgba(14,13,26,.95)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal.reveal-pending{opacity:1;transform:none;transition:none}.hero-device-wrapper,.hero-floating-badge,.logo-ring{animation:none!important;transform:none!important}.cursor-dot,.cursor-ring,.cursor-trail{display:none!important}}
+
+/* Google Fonts, original unmodified Latin and Latin-ext WOFF2; see individual OFL license files. */
+/* latin-ext; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/performance/fonts/cinzel-decorative-normal-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/performance/fonts/cinzel-decorative-normal-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(assets/performance/fonts/cinzel-decorative-normal-900-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(assets/performance/fonts/cinzel-decorative-normal-900-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(assets/performance/fonts/cormorant-garamond-italic-400-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(assets/performance/fonts/cormorant-garamond-italic-400-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(assets/performance/fonts/cormorant-garamond-normal-500-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(assets/performance/fonts/cormorant-garamond-normal-500-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(assets/performance/fonts/playfair-display-italic-400-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(assets/performance/fonts/playfair-display-italic-400-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(assets/performance/fonts/playfair-display-normal-400-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(assets/performance/fonts/playfair-display-normal-400-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(assets/performance/fonts/plus-jakarta-sans-normal-300-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(assets/performance/fonts/plus-jakarta-sans-normal-300-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(assets/performance/fonts/space-grotesk-normal-500-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin; original Google Fonts WOFF2 */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(assets/performance/fonts/space-grotesk-normal-500-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* Font Awesome Free 6.5.1, Copyright 2023 Fonticons Inc. Official icon glyph mappings; see assets/performance/icons/LICENSE.txt. */
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(assets/performance/icons/fa-solid-900.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:block;src:url(assets/performance/icons/fa-brands-400.woff2) format("woff2")}
+.fa,.fas,.fab,.fa-solid,.fa-brands{display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased}
+.fa,.fas,.fa-solid{font-family:"Font Awesome 6 Free";font-weight:900}.fab,.fa-brands{font-family:"Font Awesome 6 Brands";font-weight:400}
+.fa-message:before{content:"\f27a"}.fa-file-lines:before{content:"\f15c"}.fa-ring:before{content:"\f70b"}.fa-calendar-days:before{content:"\f073"}.fa-feather:before{content:"\f52d"}.fa-paint-brush:before{content:"\f1fc"}.fa-lock:before{content:"\f023"}.fa-map-location:before{content:"\f59f"}.fa-share-nodes:before{content:"\f1e0"}.fa-users:before{content:"\f0c0"}.fa-stopwatch:before{content:"\f2f2"}.fa-wand-magic-sparkles:before{content:"\e2ca"}.fa-bullhorn:before{content:"\f0a1"}.fa-location-arrow:before{content:"\f124"}.fa-ban:before{content:"\f05e"}.fa-star:before{content:"\f005"}.fa-hourglass-start:before{content:"\f251"}.fa-heart-pulse:before{content:"\f21e"}.fa-crown:before{content:"\f521"}.fa-user-group:before{content:"\f500"}.fa-headset:before{content:"\f590"}.fa-champagne-glasses:before{content:"\f79f"}.fa-user-pen:before{content:"\f4ff"}.fa-map-location-dot:before{content:"\f5a0"}.fa-image:before{content:"\f03e"}.fa-gem:before{content:"\f3a5"}.fa-circle-check:before{content:"\f058"}.fa-camera-retro:before{content:"\f083"}.fa-scroll:before{content:"\f70e"}.fa-palette:before{content:"\f53f"}.fa-envelope-open:before{content:"\f2b6"}.fa-shield-alt:before,.fa-shield-halved:before{content:"\f3ed"}.fa-layer-group:before{content:"\f5fd"}.fa-feather-pointed:before{content:"\f56b"}.fa-leaf:before{content:"\f06c"}.fa-arrow-right:before{content:"\f061"}.fa-heart:before{content:"\f004"}.fa-mobile-screen-button:before{content:"\f3cd"}.fa-clipboard-check:before{content:"\f46c"}.fa-question-circle:before{content:"\f059"}.fa-pen:before{content:"\f304"}.fa-hands-praying:before{content:"\f684"}.fa-phone:before{content:"\f095"}.fa-pen-fancy:before{content:"\f5ac"}.fa-arrow-left:before{content:"\f060"}.fa-phone-volume:before{content:"\f2a0"}.fa-tag:before{content:"\f02b"}.fa-cake-candles:before{content:"\f1fd"}.fa-envelope:before{content:"\f0e0"}.fa-info-circle:before{content:"\f05a"}.fa-camera:before{content:"\f030"}.fa-calendar-check:before{content:"\f274"}.fa-check-double:before{content:"\f560"}.fa-calendar-plus:before{content:"\f271"}.fa-clock:before{content:"\f017"}.fa-timeline:before{content:"\e29c"}.fa-mobile-screen:before{content:"\f3cf"}.fa-map-pin:before{content:"\f276"}.fa-person-pregnant:before{content:"\e31e"}.fa-ticket:before{content:"\f145"}.fa-images:before{content:"\f302"}.fa-calendar-week:before{content:"\f784"}.fa-compact-disc:before{content:"\f51f"}.fa-location-dot:before{content:"\f3c5"}.fa-dove:before{content:"\f4ba"}.fa-envelope-open-text:before{content:"\f658"}.fa-heart-circle-bolt:before{content:"\e4fc"}.fa-chevron-down:before{content:"\f078"}.fa-arrow-up:before{content:"\f062"}.fa-baby:before{content:"\f77c"}.fa-quote-left:before{content:"\f10d"}.fa-photo-film:before{content:"\f87c"}.fa-baby-carriage:before{content:"\f77d"}.fa-award:before{content:"\f559"}.fa-music:before{content:"\f001"}.fa-infinity:before{content:"\f534"}.fa-calendar:before{content:"\f133"}.fa-balance-scale:before{content:"\f24e"}.fa-comment-sms:before{content:"\f7cd"}.fa-check:before{content:"\f00c"}.fa-book-open:before{content:"\f518"}.fa-share:before{content:"\f064"}.fa-calendar-day:before{content:"\f783"}.fa-circle-xmark:before{content:"\f057"}.fa-video:before{content:"\f03d"}.fa-instagram:before{content:"\f16d"}.fa-whatsapp:before{content:"\f232"}.fa-android:before{content:"\f17b"}.fa-book-heart:before{content:"\f518"}.fa-calendar-heart:before{content:"\f274"}.fa-sparkles:before{content:"\e2ca"}

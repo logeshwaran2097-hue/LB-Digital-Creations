@@ -1,31 +1,17 @@
-// ===== LOADING SCREEN =====
-function hideLoader() {
-  const loader = document.querySelector('.loader');
-  if (loader) {
-    loader.classList.add('hidden');
-    setTimeout(() => {
-      loader.style.display = 'none';
-    }, 600);
-  }
-}
-
-window.addEventListener('load', () => {
-  setTimeout(hideLoader, 800);
-});
-// Fallback so page content is never blocked if load event already occurred
-setTimeout(hideLoader, 1800);
-
-// ===== DETECT MOBILE / TOUCH DEVICE =====
-const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+// Do not gate the visible page on image, font or window.load completion.
+const isMobile = matchMedia('(pointer: coarse)').matches || innerWidth <= 768;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motionAllowed = () => !reducedMotion.matches && !document.hidden;
 
 // ===== CUSTOM CURSOR (Desktop only) =====
 const dot = document.querySelector('.cursor-dot');
 const ring = document.querySelector('.cursor-ring');
 
-if (!isMobile && dot && ring) {
+if (!isMobile && !reducedMotion.matches && dot && ring) {
   let mouseX = 0, mouseY = 0;
   let ringX = 0, ringY = 0;
   let cursorActive = false;
+  let cursorFrame = 0;
   const trails = [];
   const TRAIL_COUNT = 8;
 
@@ -45,9 +31,12 @@ if (!isMobile && dot && ring) {
     mouseY = e.clientY;
     dot.style.left = mouseX - 4 + 'px';
     dot.style.top = mouseY - 4 + 'px';
-  });
+    if (!cursorFrame && motionAllowed()) cursorFrame = requestAnimationFrame(animateCursor);
+  }, { passive: true });
 
   function animateCursor() {
+    cursorFrame = 0;
+    if (!motionAllowed()) return;
     ringX += (mouseX - ringX) * 0.15;
     ringY += (mouseY - ringY) * 0.15;
     ring.style.left = ringX - 20 + 'px';
@@ -65,9 +54,10 @@ if (!isMobile && dot && ring) {
       prevY = t.y;
     });
 
-    requestAnimationFrame(animateCursor);
+    if (Math.abs(mouseX-ringX) + Math.abs(mouseY-ringY) > .5 || trails.some(t => Math.abs(mouseX-t.x)+Math.abs(mouseY-t.y) > .8)) cursorFrame = requestAnimationFrame(animateCursor);
   }
-  animateCursor();
+  document.addEventListener('visibilitychange', () => { if(document.hidden && cursorFrame){cancelAnimationFrame(cursorFrame);cursorFrame=0;} });
+  reducedMotion.addEventListener?.('change', () => { if(reducedMotion.matches){if(cursorFrame)cancelAnimationFrame(cursorFrame);cursorFrame=0;cursorActive=false;document.body.classList.remove('custom-cursor-active');} });
 
   // Cursor hover effect on interactive elements
   document.querySelectorAll('a, button, .service-card, .stat-card, .contact-link').forEach(el => {
@@ -76,76 +66,64 @@ if (!isMobile && dot && ring) {
   });
 }
 
-// ===== PARTICLES =====
+// ===== PARTICLES: bounded, visibility-aware decorative motion =====
 const canvas = document.getElementById('particles-canvas');
-const ctx = canvas.getContext('2d');
-let particles = [];
-const PARTICLE_COUNT = isMobile ? 25 : 80;
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
-class Particle {
-  constructor() { this.reset(); }
-  reset() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.size = Math.random() * 2 + 0.5;
-    this.speedX = (Math.random() - 0.5) * 0.4;
-    this.speedY = (Math.random() - 0.5) * 0.4;
-    this.opacity = Math.random() * 0.5 + 0.1;
+const ctx = canvas?.getContext('2d');
+const hero = document.getElementById('home');
+if (ctx && hero) {
+  const particleCount = isMobile ? 20 : 55;
+  const frameInterval = 1000 / (isMobile ? 24 : 30);
+  let particles = [], frame = 0, lastPaint = 0, heroVisible = true;
+  function resizeCanvas() {
+    canvas.width = innerWidth; canvas.height = innerHeight;
+    particles = Array.from({length: particleCount}, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      size: Math.random() * 2 + .5, dx: (Math.random()-.5)*.5,
+      dy: (Math.random()-.5)*.5, opacity: Math.random()*.5+.1
+    }));
+    paint(false);
   }
-  update() {
-    this.x += this.speedX;
-    this.y += this.speedY;
-    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-  }
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(201, 168, 76, ${this.opacity})`;
-    ctx.fill();
-  }
-}
-
-for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
-
-function drawLines() {
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 120) {
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = `rgba(201, 168, 76, ${0.06 * (1 - dist / 120)})`;
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-      }
+  function paint(advance) {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (const p of particles) {
+      if (advance) { p.x += p.dx; p.y += p.dy; if (p.x<0 || p.x>canvas.width) p.dx *= -1; if (p.y<0 || p.y>canvas.height) p.dy *= -1; }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fillStyle = `rgba(201,168,76,${p.opacity})`; ctx.fill();
+    }
+    for (let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++) {
+      const a=particles[i],b=particles[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+      if(d2<14400){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(201,168,76,${.06*(1-Math.sqrt(d2)/120)})`;ctx.lineWidth=.5;ctx.stroke();}
     }
   }
+  function tick(now) {
+    frame=0; if(!motionAllowed() || !heroVisible) return;
+    if(now-lastPaint>=frameInterval){paint(true);lastPaint=now;}
+    frame=requestAnimationFrame(tick);
+  }
+  function syncMotion(){
+    const active=motionAllowed() && heroVisible;
+    hero.classList.toggle('motion-paused',!active);
+    if(active&&!frame){lastPaint=0;frame=requestAnimationFrame(tick);}
+    if(!active&&frame){cancelAnimationFrame(frame);frame=0;}
+  }
+  resizeCanvas();
+  let resizePending=0;
+  window.addEventListener('resize',()=>{if(!resizePending)resizePending=requestAnimationFrame(()=>{resizePending=0;resizeCanvas();});},{passive:true});
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;syncMotion();},{threshold:0}).observe(hero);
+  document.addEventListener('visibilitychange',syncMotion);
+  reducedMotion.addEventListener?.('change',syncMotion);
+  syncMotion();
 }
-
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => { p.update(); p.draw(); });
-  drawLines();
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
 
 // ===== NAVBAR SCROLL =====
 const navbar = document.querySelector('.navbar');
 let lastScroll = 0;
 
+let scrollFrame = 0;
 window.addEventListener('scroll', () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+  scrollFrame = 0;
   const curr = window.scrollY;
   navbar.classList.toggle('scrolled', curr > 50);
   // Only auto-hide navbar on desktop — on mobile it's confusing
@@ -157,7 +135,8 @@ window.addEventListener('scroll', () => {
     }
   }
   lastScroll = curr;
-});
+  });
+}, {passive:true});
 
 // ===== HAMBURGER MENU =====
 const hamburger = document.querySelector('.hamburger');
@@ -177,21 +156,20 @@ hamburger.addEventListener('click', () => {
   }
 });
 
-// ===== SCROLL REVEAL =====
-const revealElements = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('active');
-    }
-  });
-}, { threshold: 0.15 });
-
-revealElements.forEach(el => revealObserver.observe(el));
+// ===== SCROLL REVEAL — progressive enhancement, never hide initial content =====
+const revealElements=document.querySelectorAll('.reveal');
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('active');entry.target.classList.remove('reveal-pending');observer.unobserve(entry.target);}}},{rootMargin:'140px 0px',threshold:0.01});
+  for (const element of revealElements) {
+    // Do not hide content already near the viewport or nested under the visible hero.
+    if (element.getBoundingClientRect().top > innerHeight+140) {element.classList.add('reveal-pending');observer.observe(element);}
+  }
+}
 
 // ===== COUNTER ANIMATION =====
 function animateCounter(el) {
   const target = parseInt(el.getAttribute('data-target'));
+  if (reducedMotion.matches) {el.textContent=target+(el.getAttribute('data-suffix')||'');return;}
   const suffix = el.getAttribute('data-suffix') || '';
   const duration = 2000;
   const start = performance.now();
@@ -206,19 +184,19 @@ function animateCounter(el) {
 }
 
 const counters = document.querySelectorAll('.counter');
-const counterObserver = new IntersectionObserver((entries) => {
+const counterObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       animateCounter(entry.target);
       counterObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.5 });
+}, { threshold: 0.5 }) : null;
 
-counters.forEach(c => counterObserver.observe(c));
+counters.forEach(c => counterObserver ? counterObserver.observe(c) : animateCounter(c));
 
 // ===== MAGNETIC BUTTONS (Desktop only) =====
-if (!isMobile) {
+if (!isMobile && !reducedMotion.matches) {
   document.querySelectorAll('.btn-primary, .btn-outline, .nav-cta').forEach(btn => {
     btn.addEventListener('mousemove', (e) => {
       const rect = btn.getBoundingClientRect();
@@ -233,7 +211,7 @@ if (!isMobile) {
 }
 
 // ===== TILT EFFECT ON SERVICE CARDS (Desktop only) =====
-if (!isMobile) {
+if (!isMobile && !reducedMotion.matches) {
   document.querySelectorAll('.service-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -256,7 +234,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     e.preventDefault();
     const target = document.querySelector(href);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
     }
     // Close mobile menu and reset hamburger icon
     if (navLinks.classList.contains('open')) {
@@ -271,7 +249,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // ===== TEXT TYPING EFFECT =====
 const typingEl = document.getElementById('typing-text');
-if (typingEl) {
+if (typingEl && !reducedMotion.matches) {
   const words = [
     'Celebration Websites',
     'Royal Wedding Portals',
