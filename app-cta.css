@@ -45,3 +45,16 @@ a:focus-visible,button:focus-visible {outline:2px solid var(--gold-light);outlin
   .launch-ribbon-status {grid-column:2; justify-self:start}
   .launch-ribbon-copy strong {font-size:.93rem}
 }
+
+
+/* Authentic Build50 screen peek, an ordinary navigation link for full preview. */
+.real-app-peek {display:flex; align-items:center; gap:14px; width:100%; max-width:100%; margin:18px 0 0; padding:10px 14px; background:#16141e; border:1px solid rgba(212,175,55,.28); border-radius:12px; color:#f8f4e8; text-decoration:none; text-align:left; transition:background .2s,border-color .2s}
+.real-app-peek:hover {background:#211b29;border-color:rgba(212,175,55,.6)}
+.peek-screens {display:flex;gap:5px;flex:none}
+.peek-screens img {width:38px; height:auto; aspect-ratio:5/11; object-fit:contain; border:1px solid rgba(212,175,55,.4); border-radius:6px}
+.peek-copy {display:grid;gap:4px;min-width:0;flex:1}
+.peek-copy strong {font-size:.94rem;color:#f7e199;line-height:1.2}
+.peek-copy span {font-size:.76rem;color:#c8c3b8;line-height:1.4}
+.peek-arrow {flex:none;font-size:1.25rem;color:#f7e199}
+@media(max-width:480px){.real-app-peek{gap:10px;padding:10px 12px}.peek-screens img{width:32px}.peek-copy span{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.real-app-peek{transition:none}}

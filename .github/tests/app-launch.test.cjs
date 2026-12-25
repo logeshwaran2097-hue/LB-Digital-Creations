@@ -52,3 +52,12 @@ test('official announcement is top-of-home release status, never a public launch
  assert.match(css,/@media\(max-width:480px\)[\s\S]*?\.official-launch-ribbon/);
  assert.equal(LBDC_RELEASE.sha256,'08222c2ca15f20cd4f496a390a4682c84913e40ad33db243d21f4207f0daba28');
 });
+
+
+test('real Build50 screenshots are exact sanitized UI previews, not invented reviews', () => {
+ const crypto=require('node:crypto');const home=fs.readFileSync(path.join(root,'index.html'),'utf8');const landing=fs.readFileSync(path.join(root,'download.html'),'utf8');
+ const imgs={'build50-home-preview.png':'6d03681669e107a3542cd84677574f1a6d8fba39872da371e26ba53486bd59e6','build50-feedback-preview.png':'5f4c03d41fbcbb3b3efc202695576a861b1c3d9bbd4006fa7ef6e9b86d885ac8'};
+ for(const [name,digest] of Object.entries(imgs)){assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex'),digest);assert.ok(home.includes(name));assert.ok(landing.includes(name));}
+ assert.match(home,/href="download\.html#app-preview"/);assert.match(landing,/id="app-preview"/);assert.match(landing,/Actual Build 50 screens rendered from the app's interface, with no real customer records/);assert.doesNotMatch(landing,/Illustrative app workflow/);
+ assert.equal(LBDC_RELEASE.sha256,'08222c2ca15f20cd4f496a390a4682c84913e40ad33db243d21f4207f0daba28');
+});
