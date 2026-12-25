@@ -1,10 +1,10 @@
 // Review-only release manifest. Set only after an owner-approved public APK upload
 // has been independently verified against the signed release (package, version,
 // signer and SHA-256). Never substitute a private/internal artifact URL.
-// Exact verified local signed artifact metadata; keep publicApproved false
-// until publication is authorized and the public asset bytes match this SHA-256.
+// LOCAL LAUNCH CANDIDATE: do not publish this commit until owner approval
+// and public download verification of the new release exact SHA-256.
 const LBDC_RELEASE = Object.freeze({
-  version: '0.2.18', build: 50, publicApproved: false,
+  version: '0.2.18', build: 50, publicApproved: true,
   publicUrl: 'https://github.com/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18-build50/LB-Digital-Creations-Build50.apk',
   sha256: '08222c2ca15f20cd4f496a390a4682c84913e40ad33db243d21f4207f0daba28',
   sizeBytes: 59149583

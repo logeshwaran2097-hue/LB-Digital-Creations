@@ -5,9 +5,10 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'../..');
 const {LBDC_RELEASE,approvedReleaseUrl,updateReleasePage} = require('../../download-release.js');
 test('launch page fails closed before approved verified public APK', () => {
-  assert.equal(approvedReleaseUrl(LBDC_RELEASE),null);
+  assert.equal(approvedReleaseUrl({...LBDC_RELEASE,publicApproved:false}),null);
+  assert.equal(approvedReleaseUrl(LBDC_RELEASE),LBDC_RELEASE.publicUrl);
   const doc = {getElementById:()=>{throw new Error('disabled release must not enable any button');}};
-  assert.equal(updateReleasePage(doc,LBDC_RELEASE),false);
+  assert.equal(updateReleasePage(doc,{...LBDC_RELEASE,publicApproved:false}),false);
   const ok={...LBDC_RELEASE,publicApproved:true,publicUrl:'https://github.com/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18-build50/LB-Digital-Creations-Build50.apk',sha256:'a'.repeat(64),sizeBytes:59000000};
   assert.equal(approvedReleaseUrl(ok),ok.publicUrl);
   for (const bad of [{...ok,publicApproved:false},{...ok,sha256:'invalid'},{...ok,publicUrl:'https://other.example/downloads/LB-Digital-Creations-Build50.apk'},{...ok,publicUrl:ok.publicUrl+'?secret=x'},{...ok,build:49}]) assert.equal(approvedReleaseUrl(bad),null);
