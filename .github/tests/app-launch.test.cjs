@@ -8,7 +8,7 @@ test('launch page fails closed before approved verified public APK', () => {
   assert.equal(approvedReleaseUrl(LBDC_RELEASE),null);
   const doc = {getElementById:()=>{throw new Error('disabled release must not enable any button');}};
   assert.equal(updateReleasePage(doc,LBDC_RELEASE),false);
-  const ok={...LBDC_RELEASE,publicApproved:true,publicUrl:'https://github.com/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18/LB-Digital-Creations-Build50.apk',sha256:'a'.repeat(64),sizeBytes:59000000};
+  const ok={...LBDC_RELEASE,publicApproved:true,publicUrl:'https://github.com/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18-build50/LB-Digital-Creations-Build50.apk',sha256:'a'.repeat(64),sizeBytes:59000000};
   assert.equal(approvedReleaseUrl(ok),ok.publicUrl);
   for (const bad of [{...ok,publicApproved:false},{...ok,sha256:'invalid'},{...ok,publicUrl:'https://other.example/downloads/LB-Digital-Creations-Build50.apk'},{...ok,publicUrl:ok.publicUrl+'?secret=x'},{...ok,build:49}]) assert.equal(approvedReleaseUrl(bad),null);
   const el={};const fake={getElementById:id=>el[id]||=( {hidden:true} )};
@@ -34,7 +34,7 @@ test('public booking CTA routes target the official Android landing page, not pa
  assert.match(landing,/Public download is not yet available/);
  assert.match(landing,/0\.2\.18/);
  assert.match(landing,/id="release-size">59\.1 MB/);
- assert.equal(LBDC_RELEASE.sizeBytes,59133003);
- assert.equal(LBDC_RELEASE.sha256,"52c8f501c7559ac6f6251a3c49d1ce00f8735e8d02c200e54f13e41c9d46c5c5");
+ assert.equal(LBDC_RELEASE.sizeBytes,59149583);
+ assert.equal(LBDC_RELEASE.sha256,"08222c2ca15f20cd4f496a390a4682c84913e40ad33db243d21f4207f0daba28");
  assert.match(landing,/mailto:lbdigitalcreations7326@gmail.com/);
 });

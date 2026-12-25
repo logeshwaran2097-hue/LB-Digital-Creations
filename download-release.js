@@ -5,9 +5,9 @@
 // until publication is authorized and the public asset bytes match this SHA-256.
 const LBDC_RELEASE = Object.freeze({
   version: '0.2.18', build: 50, publicApproved: false,
-  publicUrl: 'https://github.com/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18/LB-Digital-Creations-Build50.apk',
-  sha256: '52c8f501c7559ac6f6251a3c49d1ce00f8735e8d02c200e54f13e41c9d46c5c5',
-  sizeBytes: 59133003
+  publicUrl: 'https://github.com/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18-build50/LB-Digital-Creations-Build50.apk',
+  sha256: '08222c2ca15f20cd4f496a390a4682c84913e40ad33db243d21f4207f0daba28',
+  sizeBytes: 59149583
 });
 function approvedReleaseUrl(release) {
   if (!release || release.publicApproved !== true || release.version !== '0.2.18' ||
@@ -17,7 +17,7 @@ function approvedReleaseUrl(release) {
     const url = new URL(release.publicUrl);
     if (url.protocol !== 'https:' || url.hostname !== 'github.com' ||
         url.username || url.password || url.port || url.search || url.hash ||
-        url.pathname !== '/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18/LB-Digital-Creations-Build50.apk') return null;
+        url.pathname !== '/logeshwaran2097-hue/LB-Digital-Creations/releases/download/customer-v0.2.18-build50/LB-Digital-Creations-Build50.apk') return null;
     return url.href;
   } catch { return null; }
 }
