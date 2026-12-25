@@ -33,6 +33,8 @@ test('public booking CTA routes target the official Android landing page, not pa
  assert.match(landing,/id="download-apk"[^>]*hidden/);
  assert.match(landing,/Public download is not yet available/);
  assert.match(landing,/0\.2\.18/);
- assert.match(landing,/id="release-size">Pending/);
+ assert.match(landing,/id="release-size">59\.1 MB/);
+ assert.equal(LBDC_RELEASE.sizeBytes,59133003);
+ assert.equal(LBDC_RELEASE.sha256,"52c8f501c7559ac6f6251a3c49d1ce00f8735e8d02c200e54f13e41c9d46c5c5");
  assert.match(landing,/mailto:lbdigitalcreations7326@gmail.com/);
 });
