@@ -29,7 +29,7 @@ function updateReleasePage(doc, release) {
   link.hidden = false;
   doc.getElementById('release-pending').hidden = true;
   doc.getElementById('release-size').textContent = (release.sizeBytes / 1_000_000).toFixed(1) + ' MB';
-  doc.getElementById('release-status').textContent = 'Official signed Android release. SHA-256: ' + release.sha256;
+  doc.getElementById('release-status').textContent = 'Official signed Android release.';
   return true;
 }
 if (typeof document !== 'undefined') updateReleasePage(document, LBDC_RELEASE);
