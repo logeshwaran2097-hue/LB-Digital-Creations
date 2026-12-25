@@ -60,6 +60,45 @@
   <link rel="stylesheet" href="style.css?v=2026.25">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="app-cta.css">
+  <style>
+    .referral-info{position:relative;z-index:1;padding:clamp(64px,9vw,120px) clamp(18px,5vw,72px);scroll-margin-top:100px;background:radial-gradient(ellipse at 86% 5%,rgba(212,175,55,.10),transparent 46%),#090918;border-block:1px solid rgba(212,175,55,.18)}
+    .referral-inner{max-width:1240px;margin:auto;min-width:0}
+    .referral-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(22px,4vw,56px);align-items:center}
+    .referral-heading h2{font:700 clamp(2.35rem,5vw,4.7rem)/1.02 var(--font-serif);margin:17px 0 20px;color:#faf8f2}
+    .referral-heading h2 em{color:#f7e199;font-weight:600}
+    .referral-info p{font-size:.94rem;line-height:1.75;color:#d0cbbd;overflow-wrap:anywhere}
+    .referral-kicker,.referral-subheading>span{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:#f7e199;line-height:1.5}
+    .referral-state{display:inline-block;margin-top:22px;border:1px solid #786938;border-radius:50px;padding:10px 14px;color:#f7e199;font-size:.68rem;font-weight:700;letter-spacing:.055em;line-height:1.5}
+    .referral-highlight{position:relative;min-width:0;border:1px solid rgba(250,232,178,.36);border-radius:25px;padding:clamp(22px,4.4vw,44px);background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(17,16,35,.96) 60%);box-shadow:0 24px 50px rgba(0,0,0,.28)}
+    .referral-highlight>strong{display:block;font:500 clamp(1.2rem,2vw,1.65rem)/1.05 var(--font-display);color:#eee3c8;margin:18px 0}
+    .referral-highlight b{display:block;font-size:clamp(3.7rem,8vw,6.2rem);color:#f7e199;letter-spacing:-.06em}
+    .referral-highlight small{display:block;margin-top:17px;color:#c4bdac;line-height:1.55;font-size:.79rem}
+    .referral-subheading{margin:clamp(38px,6vw,72px) 0 20px}
+    .referral-subheading h3{font:700 clamp(1.85rem,3vw,2.7rem)/1.15 var(--font-serif);margin:7px 0 8px;color:#faf8f2}
+    .referral-steps,.referral-rules,.referral-rates{display:grid;gap:14px;min-width:0}
+    .referral-steps{grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0}
+    .referral-steps li,.referral-rules article,.referral-rates article{border:1px solid rgba(212,175,55,.22);border-radius:17px;background:rgba(22,20,39,.78);padding:22px;min-width:0;transition:transform .22s ease,border-color .22s ease}
+    .referral-steps li>span{display:block;font:600 1.55rem/1 var(--font-display);color:#f7e199;margin-bottom:17px}
+    .referral-info h4{font-size:1rem;line-height:1.4;margin-bottom:9px;color:#faf8f2}
+    .referral-rates{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .referral-rates article{display:grid;gap:9px;padding:18px}
+    .referral-rates small{color:#d0cbbd;font-size:.8rem}
+    .referral-rates strong{font:700 clamp(1.7rem,3vw,2.5rem)/1.05 var(--font-display);color:#f7e199}
+    .referral-rates span{font-size:.92rem;font-weight:600;color:#faf8f2}
+    .referral-caption{margin:14px 0 0;font-size:.82rem!important}
+    .referral-rules{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .referral-notice{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:28px;border:1px solid rgba(212,175,55,.3);border-radius:18px;padding:clamp(19px,3vw,32px);background:rgba(212,175,55,.06)}
+    .referral-notice strong{display:block;color:#f7e199;margin-bottom:8px}
+    .referral-notice a,.referral-jump{display:inline-flex;align-items:center;gap:10px;min-height:44px;border-radius:12px;padding:10px 16px;border:1px solid rgba(247,225,153,.45);color:#f7e199!important;font-weight:700;font-size:.86rem;white-space:normal}
+    .referral-notice a{flex-shrink:0}
+    .referral-jump{margin-top:16px}
+    .referral-notice a:focus-visible,.referral-jump:focus-visible{outline:3px solid #f7e199;outline-offset:4px}
+    @media(hover:hover){.referral-steps li:hover,.referral-rules article:hover,.referral-rates article:hover{transform:translateY(-3px);border-color:#d4af37}}
+    @media(max-width:960px){.referral-intro{grid-template-columns:1fr}.referral-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.referral-rules{grid-template-columns:repeat(2,minmax(0,1fr))}.referral-rates{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:540px){.referral-steps,.referral-rules{grid-template-columns:1fr}.referral-rates{grid-template-columns:repeat(2,minmax(0,1fr))}.referral-notice{align-items:flex-start;flex-direction:column}.referral-heading h2{font-size:2.7rem}}
+    @media(prefers-reduced-motion:reduce){.referral-info *{transition:none!important;animation:none!important;transform:none!important}}
+  </style>
+
 </head>
 
 <body>
@@ -162,6 +201,7 @@
           <div class="peek-copy"><strong>See the real app</strong><span>Home &amp; private feedback screen previews</span></div>
           <span class="peek-arrow" aria-hidden="true">&#8599;</span>
         </a>
+        <a class="referral-jump" href="#referral">Explore referral program <span aria-hidden="true">↗</span></a>
         <!-- REFINED LUXURY STATS -->
         <div class="hero-stats-row">
           <div class="hero-stat-box">
@@ -665,6 +705,56 @@
     </div>
   </section>
 
+
+  <!-- ===== REFERRAL PARTNER PROGRAM: INFORMATION ONLY ===== -->
+  <section class="referral-info" id="referral" aria-labelledby="referral-title">
+    <div class="referral-inner">
+      <div class="referral-intro">
+        <div class="referral-heading">
+          <span class="referral-kicker"><span aria-hidden="true">✦</span> THE PARTNER COLLECTION</span>
+          <h2 id="referral-title">Small introductions.<br><em>Meaningful rewards.</em></h2>
+          <p>Get to know the proposed LB Digital Creations Referral Partner Program. Introduce genuine new clients to our celebration studio, with their permission.</p>
+          <span class="referral-state">PROGRAM INFORMATION · ENROLLMENT NOT OPEN</span>
+        </div>
+        <div class="referral-highlight">
+          <span class="referral-kicker">PROPOSED ELIGIBLE REVENUE SHARE</span>
+          <strong>Up to <b>20%</b></strong>
+          <p>Of eligible project revenue actually retained after successful delivery and full verified payment. No joining fee or website development work required.</p>
+          <small>Informational preview only. Rewards are subject to eligibility, applicable terms and official activation.</small>
+        </div>
+      </div>
+      <div class="referral-subheading"><span>01 / THE JOURNEY</span><h3>Four steps, one clear process.</h3></div>
+      <ol class="referral-steps">
+        <li><span>01</span><h4>Introduce</h4><p>Identify a genuine new client and obtain permission before they register.</p></li>
+        <li><span>02</span><h4>Receive an ID</h4><p>After review, an approved introduction receives a unique, single-use referral ID.</p></li>
+        <li><span>03</span><h4>Register &amp; track</h4><p>The client claims the ID using the same verified email before their first booking. Track the deadline and status in the app when available.</p></li>
+        <li><span>04</span><h4>Earn when eligible</h4><p>After successful delivery and full verified net payment, eligible rewards are reviewed by LBDC.</p></li>
+      </ol>
+      <div class="referral-subheading"><span>02 / UPDATED PROPOSED RULES</span><h3>Five days. A transparent rate.</h3><p>The proposed updated policy measures five elapsed 24-hour days from ID issuance. Each started late day reduces the share by 2 percentage points, down to 0%.</p></div>
+      <div class="referral-rates" aria-label="Illustrative referral rate and reward on a 1000 rupee eligible project">
+        <article><small>Within 5 days</small><strong>20%</strong><span>₹200</span></article>
+        <article><small>Day 6</small><strong>18%</strong><span>₹180</span></article>
+        <article><small>Day 7</small><strong>16%</strong><span>₹160</span></article>
+        <article><small>Day 10</small><strong>10%</strong><span>₹100</span></article>
+        <article><small>Day 15+</small><strong>0%</strong><span>₹0</span></article>
+      </div>
+      <p class="referral-caption">Example only: ₹1,000 eligible retained project revenue. Actual approved reward and payment depend on applicable terms; no earnings are guaranteed.</p>
+      <div class="referral-subheading"><span>03 / FAIR &amp; SECURE</span><h3>Clarity at every stage.</h3></div>
+      <div class="referral-rules">
+        <article><h4>Eligibility &amp; review</h4><p>Self-referrals, duplicate or fake details, invalid claims, incomplete projects and orders without full verified net payment and delivery earn no reward. Refunds and cancellations are reconciled.</p></article>
+        <article><h4>Fair follow-up</h4><p>A documented missed required follow-up after written notice and a genuine correction opportunity may cap an otherwise eligible reward at 10%; a lower late rate stays lower.</p></article>
+        <article><h4>Choose one reward</h4><p>Choose approved manual cash payout or non-transferable credit on your own LBDC order, not both. Approval is not a transfer. No extra commission is added to the client’s bill.</p></article>
+        <article><h4>Reminders &amp; corrections</h4><p>Private in-app deadline reminders are planned. A documented correction request before approval, election or payout may be reviewed for verified system delay or an incorrect decision.</p></article>
+        <article><h4>Secure payout details</h4><p>Verified account-holder name and chosen UPI ID or bank account and IFSC are required for cash payout in the authorised workflow. Never share card details, PINs or OTPs. Incorrect details delay payout until corrected.</p></article>
+        <article><h4>Privacy &amp; versioned terms</h4><p>Submit only consented client details through the authorised private process. Client and payout information stay restricted. Existing valid introductions retain their accepted policy; no retroactive rate changes.</p></article>
+      </div>
+      <aside class="referral-notice">
+        <div><strong>Information preview, not an enrollment invitation.</strong><p>Public enrollment, issuance of new referral IDs, and reward payments are not being activated by this website update. Final terms and launch availability will be announced separately.</p></div>
+        <a href="#contact">Contact the studio <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+
   <!-- ===== FAQ SECTION ===== -->
   <section class="faq-section" id="faq">
     <div class="section-header reveal">
@@ -804,6 +894,7 @@
             <li><a href="#comparison">Why Digital</a></li>
             <li><a href="#how-it-works">Our Process</a></li>
             <li><a href="#reviews">Client Stories</a></li>
+            <li><a href="#referral">Referral Program</a></li>
             <li><a href="#faq">FAQs</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
