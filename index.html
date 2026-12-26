@@ -38,6 +38,7 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "LB Digital Creations",
+    "founder": {"@type":"Person","name":"Logeshwaran G","url":"https://logeshwaran-g.vercel.app/"},
     "description": "We create beautiful, shareable websites for birthdays, weddings, anniversaries, and all your special celebrations.",
     "email": "lbdigitalcreations7326@gmail.com",
     "telephone": "+916381366088",
@@ -90,6 +91,24 @@
     @media(max-width:960px){.referral-intro{grid-template-columns:1fr}.referral-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.referral-rules{grid-template-columns:repeat(2,minmax(0,1fr))}.referral-rates{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:540px){.referral-steps,.referral-rules{grid-template-columns:1fr}.referral-rates{grid-template-columns:repeat(2,minmax(0,1fr))}.referral-notice{align-items:flex-start;flex-direction:column}.referral-heading h2{font-size:2.7rem}}
     @media(prefers-reduced-motion:reduce){.referral-info *{transition:none!important;animation:none!important;transform:none!important}}
+
+    /* Founder card — scoped to the selected portrait and existing brand palette. */
+    .founder-section{padding:clamp(36px,7vw,90px) clamp(18px,5vw,72px);position:relative;z-index:1;scroll-margin-top:95px;background:#080810}
+    .founder-card{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1fr);gap:clamp(25px,5vw,64px);align-items:center;padding:clamp(20px,4vw,42px);min-width:0;border:1px solid rgba(212,175,55,.30);border-radius:28px;background:radial-gradient(ellipse at 0 100%,rgba(173,116,29,.12),transparent 55%),linear-gradient(135deg,#17131a,#0d0b12);box-shadow:0 25px 70px rgba(0,0,0,.28)}
+    .founder-portrait{margin:0;min-width:0;max-width:330px;width:100%;justify-self:center;position:relative}
+    .founder-portrait img{display:block;width:100%;height:auto;border:1px solid rgba(231,198,116,.48);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.30)}
+    .founder-portrait figcaption{margin-top:9px;text-align:center;color:#c8b99a;font-size:.71rem;line-height:1.5}
+    .founder-copy{min-width:0;overflow-wrap:break-word;padding-block:8px}
+    .founder-kicker{display:inline-flex;align-items:center;gap:9px;color:#f7e199;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+    .founder-kicker::before{content:"";width:27px;height:1px;background:#d4af37;flex:none}
+    .founder-copy h2{font:700 clamp(2.2rem,5vw,4rem)/1.05 var(--font-serif);color:#fff7df;letter-spacing:-.035em;margin:15px 0 10px}
+    .founder-role{font-weight:600;font-size:clamp(.91rem,1.6vw,1.1rem);color:#f2ce73;margin:0 0 20px;line-height:1.5}
+    .founder-copy p:not(.founder-role){color:#d6cec0;font-size:1rem;line-height:1.8;margin:0 0 25px;max-width:490px}
+    .founder-portfolio{display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:12px 24px;border-radius:12px;background:linear-gradient(140deg,#fde7a9,#d4af37);color:#241703;text-decoration:none;font-weight:700;font-size:.91rem;line-height:1.5;transition:transform .2s ease,box-shadow .2s ease}
+    .founder-portfolio:focus-visible{outline:3px solid #fff5cf;outline-offset:4px}
+    @media (hover:hover){.founder-portfolio:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.2)}}
+    @media(max-width:720px){.founder-card{grid-template-columns:minmax(0,1fr);gap:24px}.founder-portrait{max-width:280px}.founder-copy{text-align:center;padding-block:0}.founder-copy p:not(.founder-role){margin-inline:auto}.founder-kicker{justify-content:center}}
+    @media(prefers-reduced-motion:reduce){.founder-portfolio{transition:none}.founder-portfolio:hover{transform:none}}
   </style>
 
 </head>
@@ -631,6 +650,24 @@
         </div>
       </div>
     </div>
+  </section>
+
+
+  <!-- ===== FOUNDER ===== -->
+  <section class="founder-section" id="founder" aria-labelledby="founder-title">
+    <article class="founder-card">
+      <figure class="founder-portrait">
+        <img src="assets/founder-logeshwaran.webp" alt="Portrait of Logeshwaran G, founder of LB Digital Creations" width="454" height="788" loading="lazy" decoding="async">
+        <figcaption>AI-styled founder portrait</figcaption>
+      </figure>
+      <div class="founder-copy">
+        <span class="founder-kicker">Meet the Founder</span>
+        <h2 id="founder-title">Logeshwaran G</h2>
+        <p class="founder-role">Founder of LB Digital Creations</p>
+        <p>An AI and Data Science student and software developer, Logeshwaran founded LB Digital Creations to bring special moments to life through personalized websites, animated invitations and memorable digital experiences.</p>
+        <a class="founder-portfolio" href="https://logeshwaran-g.vercel.app/" target="_blank" rel="noopener noreferrer">View Portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
   </section>
 
   <!-- ===== REVIEWS & TESTIMONIALS SECTION ===== -->
