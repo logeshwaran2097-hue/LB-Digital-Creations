@@ -781,6 +781,29 @@
         margin-bottom: 30px;
       }
     }
+    /* Date-bounded display only; confirmed quotes and all payments remain in the app. */
+    .campaign-notice[hidden], .campaign-original[hidden] { display: none !important; }
+    .campaign-notice {
+      margin: 15px auto 0;
+      max-width: 640px;
+      width: fit-content;
+      padding: 10px 18px;
+      border: 1px solid rgba(212, 175, 55, .44);
+      border-radius: 14px;
+      color: #f7e2a8;
+      background: rgba(212, 175, 55, .075);
+      text-align: center;
+      font-size: .85rem;
+      line-height: 1.5;
+    }
+    .campaign-original {
+      display: block;
+      margin: 0 0 9px;
+      color: #c7bdab;
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+    .campaign-original s { margin-left: 4px; }
   </style>
   <link rel="stylesheet" href="app-cta.css?v=2026.26">
 </head>
@@ -923,6 +946,7 @@
         <span class="sub-tag"><i class="fas fa-tag"></i> Transparent Pricing</span>
         <h2>Available Experience Packages</h2>
         <p>Choose the tier that best matches your celebration vision. Explore the editions below; your exact quote, advance and remaining balance are confirmed in the app.</p>
+        <p class="campaign-notice" id="campaign-notice" hidden><strong>Christmas &amp; New Year Special Offers</strong><br>24 December 2026 – 4 January 2027 (IST). Final quote confirmed in the Android app.</p>
       </div>
 
       <div class="tier-select-grid" style="margin-bottom: 35px;">
@@ -935,6 +959,7 @@
               <span class="currency">₹</span>
               <span class="amount">999</span>
             </div>
+            <span class="campaign-original" hidden>Original price <s>₹999</s></span>
             <p>Fast, lightweight &amp; elegant design for intimate gatherings and digital invitations.</p>
           </div>
           <ul class="tier-features">
@@ -960,6 +985,7 @@
               <span class="currency">₹</span>
               <span class="amount">1,999</span>
             </div>
+            <span class="campaign-original" hidden>Original price <s>₹1,999</s></span>
             <p>The signature experience with dynamic visual effects, animated countdown, and RSVP tracking.</p>
           </div>
           <ul class="tier-features">
@@ -984,6 +1010,7 @@
               <span class="currency">₹</span>
               <span class="amount">3,499</span>
             </div>
+            <span class="campaign-original" hidden>Original price <s>₹3,499</s></span>
             <p>100% custom-tailored masterwork with custom couple portrait illustrations and priority service.</p>
           </div>
           <ul class="tier-features">
@@ -1321,8 +1348,17 @@
       return urlParams.get(param);
     }
 
+    function isValidServiceKey(key) {
+      return typeof key === 'string' && Object.prototype.hasOwnProperty.call(SERVICES_DATA, key);
+    }
+
+    function normalizeServiceKey(key) {
+      return isValidServiceKey(key) ? key : 'wedding';
+    }
+
     function renderService(serviceKey) {
-      const data = SERVICES_DATA[serviceKey] || SERVICES_DATA['wedding'];
+      serviceKey = normalizeServiceKey(serviceKey);
+      const data = SERVICES_DATA[serviceKey];
 
       // Update Switcher Active Button
       document.querySelectorAll('.occasion-switch-btn').forEach(btn => {
@@ -1392,16 +1428,55 @@
       });
     }
 
+    // Approved festive promotion, display only. Explicit IST boundaries; end is exclusive.
+    // Fail closed to the standard prices before activation, after expiry or if the clock is invalid.
+    const FESTIVE_PRICE_CAMPAIGN = Object.freeze({
+      start: Date.parse('2026-12-24T00:00:00+05:30'),
+      endExclusive: Date.parse('2027-01-05T00:00:00+05:30'),
+      tiers: Object.freeze({
+        classic: Object.freeze({ original: '999', offer: '850' }),
+        luxury: Object.freeze({ original: '1,999', offer: '1,700' }),
+        bespoke: Object.freeze({ original: '3,499', offer: '3,000' })
+      })
+    });
+    function isFestiveCampaignActive(now = Date.now()) {
+      return Number.isFinite(now) && now >= FESTIVE_PRICE_CAMPAIGN.start && now < FESTIVE_PRICE_CAMPAIGN.endExclusive;
+    }
+    function renderFestiveCampaign(now = Date.now()) {
+      const active = isFestiveCampaignActive(now);
+      const notice = document.getElementById('campaign-notice');
+      if (notice) notice.hidden = !active;
+      document.querySelectorAll('.tier-card[data-tier]').forEach(card => {
+        const key = card.getAttribute('data-tier');
+        if (!Object.prototype.hasOwnProperty.call(FESTIVE_PRICE_CAMPAIGN.tiers, key)) return;
+        const prices = FESTIVE_PRICE_CAMPAIGN.tiers[key];
+        card.querySelector('.tier-price .amount').textContent = active ? prices.offer : prices.original;
+        card.querySelector('.campaign-original').hidden = !active;
+      });
+    }
+    let festiveCampaignTimer;
+    function refreshFestiveCampaign() {
+      clearTimeout(festiveCampaignTimer);
+      const now = Date.now();
+      renderFestiveCampaign(now);
+      if (!Number.isFinite(now) || now >= FESTIVE_PRICE_CAMPAIGN.endExclusive) return;
+      const boundary = now < FESTIVE_PRICE_CAMPAIGN.start ? FESTIVE_PRICE_CAMPAIGN.start : FESTIVE_PRICE_CAMPAIGN.endExclusive;
+      festiveCampaignTimer = setTimeout(refreshFestiveCampaign, Math.min(2147483647, Math.max(20, boundary - now + 20)));
+    }
+    refreshFestiveCampaign();
+    // Re-evaluate when a sleeping/inactive tab returns in case its timer was suspended.
+    window.addEventListener('pageshow', refreshFestiveCampaign);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshFestiveCampaign(); });
+
     // INIT
-    let currentService = getQueryParam('service') || 'wedding';
-    if (!SERVICES_DATA[currentService]) currentService = 'wedding';
+    let currentService = normalizeServiceKey(getQueryParam('service'));
     renderService(currentService);
 
     // Switcher Click Listeners
     document.querySelectorAll('.occasion-switch-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const sKey = btn.getAttribute('data-service');
-        if (sKey && SERVICES_DATA[sKey]) {
+        if (isValidServiceKey(sKey)) {
           renderService(sKey);
           history.replaceState(null, '', `?service=${sKey}`);
           window.scrollTo({ top: 0, behavior: 'smooth' });
