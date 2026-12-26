@@ -109,6 +109,21 @@
     @media (hover:hover){.founder-portfolio:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.2)}}
     @media(max-width:720px){.founder-card{grid-template-columns:minmax(0,1fr);gap:24px}.founder-portrait{max-width:280px}.founder-copy{text-align:center;padding-block:0}.founder-copy p:not(.founder-role){margin-inline:auto}.founder-kicker{justify-content:center}}
     @media(prefers-reduced-motion:reduce){.founder-portfolio{transition:none}.founder-portfolio:hover{transform:none}}
+
+    /* Reciprocal venture link — isolated from existing booking and footer controls. */
+    .atelier-footer .venture-crosslink{display:grid;grid-template-columns:minmax(108px,148px) minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3vw,30px);padding:clamp(20px,3vw,30px);margin:0 0 34px;border:1px solid rgba(212,175,55,.30);border-radius:20px;background:radial-gradient(ellipse at 0 50%,rgba(83,153,232,.11),transparent 46%),linear-gradient(135deg,#0b1220,#101018 66%,#17120b);min-width:0}
+    .venture-crosslink .venture-crosslink-logo{display:grid;place-items:center;min-width:0;padding:8px 12px;aspect-ratio:4/3;border:1px solid rgba(148,187,234,.18);border-radius:14px;background:linear-gradient(145deg,#0a1b32,#080a13);overflow:hidden}
+    .venture-crosslink-logo img{display:block;width:100%;height:100%;object-fit:contain;max-height:110px;min-width:0}
+    .venture-crosslink .venture-crosslink-copy{min-width:0;overflow-wrap:break-word}
+    .venture-crosslink-copy .venture-crosslink-kicker{display:block;margin:0 0 7px;color:#f5d98f;font-size:.72rem;font-weight:700;letter-spacing:.12em;line-height:1.5;text-transform:uppercase}
+    .venture-crosslink-copy h2{font-family:var(--font-serif);font-size:clamp(1.45rem,3vw,2rem);font-weight:700;line-height:1.16;letter-spacing:-.025em;color:#fff6df;margin:0 0 7px}
+    .venture-crosslink-copy p{color:#d8d0c2;font-size:.9rem;line-height:1.7;margin:0;max-width:100%}
+    .venture-crosslink a.venture-crosslink-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 19px;min-height:48px;max-width:100%;border:1px solid #edcc79;border-radius:11px;background:linear-gradient(140deg,#fbe9b4,#d4af37);color:#241703!important;font-size:.85rem;font-weight:700;line-height:1.4;white-space:normal;text-align:center;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+    .venture-crosslink-cta:focus-visible{outline:3px solid #fff4cc;outline-offset:4px}
+    @media(hover:hover){.venture-crosslink a.venture-crosslink-cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.22)}}
+    @media(max-width:800px){.atelier-footer .venture-crosslink{grid-template-columns:minmax(95px,125px) minmax(0,1fr);gap:16px}.venture-crosslink a.venture-crosslink-cta{grid-column:1/-1;justify-self:start}.venture-crosslink-logo img{max-height:95px}}
+    @media(max-width:440px){.atelier-footer .venture-crosslink{grid-template-columns:minmax(0,1fr);text-align:center;padding:18px}.venture-crosslink .venture-crosslink-logo{width:126px;justify-self:center}.venture-crosslink a.venture-crosslink-cta{justify-self:stretch;width:100%;min-width:0}.venture-crosslink-copy p{font-size:.84rem}}
+    @media(prefers-reduced-motion:reduce){.venture-crosslink a.venture-crosslink-cta{transition:none;transform:none}}
   </style>
 
 </head>
@@ -958,6 +973,20 @@
           </div>
         </div>
       </div>
+
+
+      <!-- SEPARATE VENTURE LINK -->
+      <aside class="venture-crosslink" aria-labelledby="other-venture-title">
+        <div class="venture-crosslink-logo">
+          <img src="https://altechnologies.online/assets/al-logo-transparent.webp" alt="AL Technologies logo" width="1448" height="1086" loading="lazy" decoding="async" fetchpriority="low">
+        </div>
+        <div class="venture-crosslink-copy">
+          <span class="venture-crosslink-kicker">Explore Our Other Venture</span>
+          <h2 id="other-venture-title">AL Technologies</h2>
+          <p>A separate technology venture — Software development &bull; AI &amp; automation &bull; Education &amp; career</p>
+        </div>
+        <a class="venture-crosslink-cta" href="https://altechnologies.online/" target="_blank" rel="noopener noreferrer">Visit AL Technologies <span aria-hidden="true">↗</span></a>
+      </aside>
 
       <!-- FOOTER BOTTOM BAR -->
       <div class="footer-bottom-bar">
