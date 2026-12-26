@@ -131,6 +131,12 @@
     .footer-msme .footer-msme-copy{display:grid;gap:2px;min-width:0}
     .footer-msme strong{font-size:.82rem;font-weight:700;color:#f7e2a8;overflow-wrap:break-word}
     .footer-msme small{font-size:.72rem;color:#d7d0c3}
+
+    /* Front-page business registration trust label, matching the existing gold palette. */
+    .hero .hero-msme-badge{display:inline-flex;align-items:center;gap:9px;max-width:100%;margin:0 0 12px;padding:8px 14px;border:1px solid rgba(247,225,153,.47);border-radius:999px;background:linear-gradient(125deg,rgba(212,175,55,.16),rgba(212,175,55,.04));color:#f7e2a8;line-height:1.4;font-size:.8rem;font-weight:700;letter-spacing:.025em;vertical-align:top;text-align:left}
+    .hero-msme-badge svg{display:block;width:19px;height:19px;flex:0 0 19px;color:#e8ca77}
+    .hero-msme-badge span{min-width:0;overflow-wrap:break-word}
+    @media(max-width:440px){.hero .hero-msme-badge{font-size:.75rem;padding:7px 12px;margin-bottom:10px}}
   </style>
 
 </head>
@@ -183,6 +189,10 @@
     <div class="hero-inner-grid">
       <!-- HERO TEXT COLUMN -->
       <div class="hero-text-col reveal">
+        <div class="hero-msme-badge">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <span>Udyam Registered MSME</span>
+        </div>
         <!-- Release announcement: publish only after the official signed APK is verified live. -->
         <aside class="official-launch-ribbon" aria-label="Official launch announcement">
           <span class="launch-ribbon-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 5.4 5.9.9-4.2 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.2-4.2 5.9-.9L12 2z"/><path d="m9.4 11.8 1.8 1.8 3.6-3.7"/></svg></span>
