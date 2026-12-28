@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LB Digital Creations — Creating Websites for Your Special Moments</title>
   <meta name="description"
-    content="LB Digital Creations creates beautiful, shareable websites for birthdays, weddings, anniversaries, and all your special celebrations. Turn your moments into memorable digital experiences.">
+    content="Founded by Logeshwaran G, LB Digital Creations creates beautiful, shareable websites for birthdays, weddings, anniversaries and special celebrations.">
   <meta name="keywords"
     content="LB Digital Creations, birthday website, wedding website, anniversary website, invitation website, celebration website, digital invitations, custom event websites, special moments website, lb digital">
   <meta name="author" content="LB Digital Creations">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="LB Digital Creations — Creating Websites for Your Special Moments">
   <meta property="og:description"
-    content="We create beautiful, shareable websites for birthdays, weddings, anniversaries, and all your special celebrations.">
+    content="LB Digital Creations, founded by Logeshwaran G, creates shareable websites for birthdays, weddings, anniversaries and special celebrations.">
   <meta property="og:url" content="https://lbdigitalcreations.in/">
   <meta property="og:image" content="https://lbdigitalcreations.in/logo.jpg">
   <meta property="og:site_name" content="LB Digital Creations">
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LB Digital Creations">
   <meta name="twitter:description"
-    content="Creating Websites for Your Special Moments — Birthdays, Weddings, Anniversaries & More">
+    content="Founded by Logeshwaran G. Creating websites for birthdays, weddings, anniversaries and special moments.">
   <meta name="twitter:image" content="https://lbdigitalcreations.in/logo.jpg">
 
   <!-- Favicon -->
@@ -38,14 +38,31 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "LB Digital Creations",
-    "founder": {"@type":"Person","name":"Logeshwaran G"},
+    "founder": {
+      "@type": "Person",
+      "@id": "https://logeshwaran-g.vercel.app/#person",
+      "name": "Logeshwaran G",
+      "url": "https://logeshwaran-g.vercel.app/"
+    },
     "description": "We create beautiful, shareable websites for birthdays, weddings, anniversaries, and all your special celebrations.",
     "email": "lbdigitalcreations7326@gmail.com",
     "telephone": "+916381366088",
     "sameAs": [
       "https://www.instagram.com/lb_digital_creations",
       "https://whatsapp.com/channel/0029Vb7jTKl9sBIAWhoh383E"
-    ]
+    ],
+    "@id": "https://lbdigitalcreations.in/#organization",
+    "url": "https://lbdigitalcreations.in/",
+    "logo": "https://lbdigitalcreations.in/logo.jpg",
+    "subOrganization": {
+      "@type": "Organization",
+      "@id": "https://logeshwaran-g.vercel.app/#al-technologies",
+      "name": "AL Technologies",
+      "url": "https://altechnologies.online/",
+      "founder": {
+        "@id": "https://logeshwaran-g.vercel.app/#person"
+      }
+    }
   }
   </script>
   <!-- Original local fonts: variable Latin/Latin-ext files, font-display swap. -->
@@ -105,6 +122,8 @@
     .founder-role{font-weight:600;font-size:clamp(.91rem,1.6vw,1.1rem);color:#f2ce73;margin:0 0 20px;line-height:1.5}
     .founder-copy p:not(.founder-role){color:#d6cec0;font-size:1rem;line-height:1.8;margin:0 0 25px;max-width:490px}
     .founder-copy a.founder-portfolio{display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:12px 24px;border-radius:12px;background:linear-gradient(140deg,#fde7a9,#d4af37);color:#241703!important;text-decoration:none;font-weight:700;font-size:.91rem;line-height:1.5;transition:transform .2s ease,box-shadow .2s ease}
+    .founder-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    @media(max-width:720px){.founder-links{justify-content:center}}
     .founder-portfolio:focus-visible{outline:3px solid #fff5cf;outline-offset:4px}
     @media (hover:hover){.founder-portfolio:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.2)}}
     @media(max-width:720px){.founder-card{grid-template-columns:minmax(0,1fr);gap:24px}.founder-portrait{max-width:280px}.founder-copy{text-align:center;padding-block:0}.founder-copy p:not(.founder-role){margin-inline:auto}.founder-kicker{justify-content:center}}
@@ -707,8 +726,13 @@
       <div class="founder-copy">
         <span class="founder-kicker">Meet the Founder</span>
         <h2 id="founder-title">Logeshwaran G</h2>
-        <p class="founder-role">Founder of LB Digital Creations</p>
+        <p class="founder-role">Founder of LB Digital Creations &amp; AL Technologies</p>
         <p>An AI and Data Science student and software developer, Logeshwaran founded LB Digital Creations to bring special moments to life through personalized websites, animated invitations and memorable digital experiences.</p>
+        <p>He also founded AL Technologies, a unit of LB Digital Creations focused on software development, AI automation and professional technology training.</p>
+        <div class="founder-links">
+          <a class="founder-portfolio" href="https://logeshwaran-g.vercel.app/" target="_blank" rel="noopener noreferrer">View Portfolio</a>
+          <a class="founder-portfolio" href="https://altechnologies.online/" target="_blank" rel="noopener noreferrer">Explore AL Technologies</a>
+        </div>
       </div>
     </article>
   </section>
