@@ -1,0 +1,16 @@
+/* Brand decoration only; original mark, layout and business logic stay untouched. */
+[data-seasonal-brand] { position: relative; }
+html[data-brand-season="new_year"] [data-seasonal-brand]::after,
+html[data-brand-season="pongal"] [data-seasonal-brand]::after {
+  content: ""; position: absolute; z-index: 3; pointer-events: none;
+  width: clamp(13px, 23%, 24px); aspect-ratio: 1;
+  right: -3px; bottom: -3px; border-radius: 30%;
+  outline: 1px solid #DAB56E; box-shadow: 0 3px 12px #0004;
+  background: center / contain no-repeat url('new-year.svg');
+}
+html[data-brand-season="pongal"] [data-seasonal-brand]::after {
+  background-image: url('pongal.svg'); outline-color: #DABD7B;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-seasonal-brand]::after { animation: none !important; transition: none !important; }
+}
