@@ -128,6 +128,14 @@
     @media (hover:hover){.founder-portfolio:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.2)}}
     @media(max-width:720px){.founder-card{grid-template-columns:minmax(0,1fr);gap:24px}.founder-portrait{max-width:280px}.founder-copy{text-align:center;padding-block:0}.founder-copy p:not(.founder-role){margin-inline:auto}.founder-kicker{justify-content:center}}
     @media(prefers-reduced-motion:reduce){.founder-portfolio{transition:none}.founder-portfolio:hover{transform:none}}
+    .founder-al-launch{margin-top:22px;padding:18px 19px;border:1px solid rgba(212,175,55,.3);border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.075),rgba(11,11,17,.55));text-align:left}
+    .founder-al-launch .launch-date{display:block;color:#f7e199;font-size:.72rem;font-weight:700;line-height:1.6;letter-spacing:.095em;text-transform:uppercase;margin-bottom:7px}
+    .founder-al-launch h3{font-size:1.15rem;font-weight:700;line-height:1.35;margin:0 0 6px;color:#fff7df}
+    .founder-copy .founder-al-launch p{font-size:.9rem;line-height:1.6;margin:0 0 13px;color:#d6cec0}
+    .founder-al-launch a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;border:1px solid rgba(247,225,153,.55);border-radius:10px;color:#f7e199!important;font-size:.85rem;font-weight:700;text-decoration:none}
+    .founder-al-launch a:focus-visible{outline:3px solid #fff5cf;outline-offset:3px}
+    @media(max-width:720px){.founder-al-launch{text-align:center}.founder-al-launch a{width:100%;box-sizing:border-box}}
+
 
     /* Reciprocal venture link — isolated from existing booking and footer controls. */
     .atelier-footer .venture-crosslink{display:grid;grid-template-columns:minmax(108px,148px) minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3vw,30px);padding:clamp(20px,3vw,30px);margin:0 0 34px;border:1px solid rgba(212,175,55,.30);border-radius:20px;background:radial-gradient(ellipse at 0 50%,rgba(83,153,232,.11),transparent 46%),linear-gradient(135deg,#0b1220,#101018 66%,#17120b);min-width:0}
@@ -735,6 +743,12 @@
           <a class="founder-portfolio" href="https://logeshwaran-g.vercel.app/" target="_blank" rel="noopener noreferrer">View Portfolio</a>
           <a class="founder-portfolio" href="https://altechnologies.online/" target="_blank" rel="noopener noreferrer">Explore AL Technologies</a>
         </div>
+        <aside class="founder-al-launch" aria-labelledby="al-launch-title">
+          <span class="launch-date">Grand Launch &bull; 01 January 2027</span>
+          <h3 id="al-launch-title">AL Technologies</h3>
+          <p>Our technology-services unit brings together software, AI automation and professional technology training.</p>
+          <a href="https://altechnologies.online/#app-release-check" target="_blank" rel="noopener noreferrer">Download AL Android app</a>
+        </aside>
       </div>
     </article>
   </section>
